@@ -1,0 +1,3 @@
+f1tenth_gym @ git+https://github.com/f1tenth/f1tenth_gym@ec3b1a4693ed20317e42e57a9454d94b824cec81
+matplotlib
+pytest
