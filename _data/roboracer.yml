@@ -1,0 +1,64 @@
+# RoboRacer course kit pages. Week files refer to these by code (L1, T1, R1).
+L1:
+  title: "Introduction to Autonomous Driving: Perception, Planning Control"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleA/lecture01.html"
+L2:
+  title: "Automatic Emergency Braking"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleA/lecture02.html"
+L3:
+  title: "Rigid Body Transformation"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleA/lecture03.html"
+L4:
+  title: "Laplace Domain Dynamics & PID"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleB/lecture04.html"
+L5:
+  title: "Follow the Gap: Obstacle Avoidance"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleB/lecture05.html"
+L6:
+  title: "Vehicle States and Vehicle Dynamics"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleB/lecture06.html"
+L7:
+  title: "Filtering"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleC/lecture07.html"
+L8:
+  title: "Localization: Particle Filter"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleC/lecture08.html"
+L9:
+  title: "Introduction to Graph-based SLAM"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleC/lecture09.html"
+L10:
+  title: "Pure Pursuit"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleD/lecture10.html"
+L20:
+  title: "Raceline Optimization"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleF/lecture20.html"
+L21:
+  title: "Model Predictive Control"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleF/lecture21.html"
+T1:
+  title: "Introduction to ROS2"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleA/tutorial1.html"
+T2:
+  title: "Introduction to RoboRacer Simulator"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleA/tutorial2.html"
+T4:
+  title: "Getting to know the car and battery & safety"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleB/tutorial4.html"
+T5:
+  title: "Running slam_toolbox and pf"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleC/tutorial5.html"
+R1:
+  title: "Introduction to ROS2"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab1.html"
+R2:
+  title: "Automatic Emergency Braking"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab2.html"
+R3:
+  title: "Wall Following"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab3.html"
+R4:
+  title: "Follow the Gap"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab4.html"
+R5:
+  title: "SLAM and Pure Pursuit"
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab5.html"

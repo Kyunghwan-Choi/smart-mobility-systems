@@ -1,0 +1,20 @@
+title: "MO.50301 Smart Mobility Systems"
+term: "Spring 2027"
+description: "KAIST MO.50301 Smart Mobility Systems, Spring 2027. Autonomous racing with the RoboRacer platform, in simulation and on a real car."
+url: "https://kyunghwan-choi.github.io"
+baseurl: "/smart-mobility-systems"
+repo_url: "https://github.com/Kyunghwan-Choi/smart-mobility-systems"
+timezone: Asia/Seoul
+permalink: pretty
+markdown: kramdown
+exclude: [README.md, files/README.txt, LICENSE, Gemfile, Gemfile.lock, vendor]
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+  - scope: {path: "weeks"}
+    values: {layout: week}
+# Lets a folder README.md (e.g. labs/lab1-aeb/) become a page titled by its first heading.
+titles_from_headings:
+  enabled: true
+  strip_title: true
+  collections: false

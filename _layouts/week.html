@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign weeks = site.pages | where: "layout", "week" | sort: "week" -%}
+<dl class="facts">
+<dt>Tuesday</dt><dd>{{ page.tuesday }}</dd>
+<dt>Friday</dt><dd>{{ page.friday }}</dd>
+{% if page.remark != "" %}<dt>Remark</dt><dd>{{ page.remark }}</dd>{% endif %}
+</dl>
+{% if page.roboracer.size > 0 or page.lab_reference.size > 0 or page.instructor_notes %}
+<h2>Materials</h2>
+<ul>
+{% for code in page.roboracer %}{% assign r = site.data.roboracer[code] %}<li><a href="{{ r.url }}">{{ code }}: {{ r.title }}</a> (RoboRacer)</li>
+{% endfor %}{% for code in page.lab_reference %}{% assign r = site.data.roboracer[code] %}<li><a href="{{ r.url }}">{{ code }}: {{ r.title }}</a> (RoboRacer lab this week is based on)</li>
+{% endfor %}{% assign body = content | strip %}{% if page.instructor_notes and body == "" %}<li>Instructor notes: to be posted here</li>{% endif %}
+</ul>
+{% endif %}
+{{ content }}
+<nav class="pager" aria-label="Weeks">
+{% assign prev = page.week | minus: 1 %}{% assign next = page.week | plus: 1 %}
+<span>{% for w in weeks %}{% if w.week == prev %}<a href="{{ w.url | relative_url }}">Previous: week {{ w.week }}</a>{% endif %}{% endfor %}</span>
+<a href="{{ '/' | relative_url }}#schedule">All weeks</a>
+<span>{% for w in weeks %}{% if w.week == next %}<a href="{{ w.url | relative_url }}">Next: week {{ w.week }}</a>{% endif %}{% endfor %}</span>
+</nav>
