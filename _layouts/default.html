@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
+{% if page.hero %}<div class="hero {{ page.hero }}">{% endif %}
 <header class="site">
 <div class="wrap">
-<a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<a class="brand" href="{{ '/' | relative_url }}">{% if page.hero %}MO.50301{% else %}{{ site.title }}{% endif %}</a>
 <nav aria-label="Main">
 <a href="{{ '/' | relative_url }}#schedule">Schedule</a>
 <a href="{{ '/syllabus/' | relative_url }}"{% if page.url == "/syllabus/" %} aria-current="page"{% endif %}>Syllabus</a>
@@ -19,6 +20,12 @@
 </nav>
 </div>
 </header>
+{% if page.hero %}<div class="copy"><div class="wrap">
+<h1>Smart<br>Mobility<br>Systems</h1>
+<p>{{ page.lead }}</p>
+</div></div>
+{% include hero/{{ page.hero }}.svg %}
+</div>{% endif %}
 <main><div class="wrap">
 {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
 {% if page.sheet %}<div class="sheet">

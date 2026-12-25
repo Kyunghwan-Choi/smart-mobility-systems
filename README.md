@@ -40,4 +40,4 @@ KAIST MO.50301 Smart Mobility Systems (Spring 2027) 수업 홈페이지입니다
 
 ## 출처
 
-RoboRacer 강의 자료(CC BY-NC-SA 4.0)는 복사하지 않고 링크합니다. 링크 목록은 `_data/roboracer.yml`에 있습니다. 글꼴 Barlow는 SIL Open Font License를 따릅니다(`assets/fonts/OFL.txt`).
+RoboRacer 강의 자료(CC BY-NC-SA 4.0)는 복사하지 않고 링크합니다. 링크 목록은 `_data/roboracer.yml`에 있습니다. 글꼴 Hanken Grotesk는 SIL Open Font License를 따릅니다(`assets/fonts/OFL.txt`).
