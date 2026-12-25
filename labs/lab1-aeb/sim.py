@@ -1,7 +1,8 @@
-"""Lab 1 시뮬레이션. 고칠 필요가 없습니다.
+"""Lab 1 simulation. You do not need to edit this file.
 
-RoboRacer 시뮬레이터(f1tenth_gym, dev-jax 브랜치)를 ROS 없이 직접 실행합니다.
-차, 라이다, 계산 간격은 수업에서 쓰는 ROS 2 시뮬레이터의 기본 설정과 같습니다.
+Runs the RoboRacer simulator (f1tenth_gym, dev-jax branch) directly, without ROS.
+The car, the LiDAR, and the time step match the default settings of the ROS 2
+simulator used in class.
 """
 import os
 import warnings
@@ -21,37 +22,37 @@ from f1tenth_gym.envs.reset import ResetStrategy
 from f1tenth_gym.envs.track import Track
 from f1tenth_gym.envs.track.track import TrackSpec
 
-DT = 0.01                # 계산 간격 [s]
-RESOLUTION = 0.05        # 지도 한 칸 [m]
-LIDAR_X = 0.275          # 뒷바퀴 축에서 라이다까지 [m]
+DT = 0.01                # time step [s]
+RESOLUTION = 0.05        # size of a map cell [m]
+LIDAR_X = 0.275          # rear axle to LiDAR [m]
 PARAMS = get_f1tenth_vehicle_parameters()
-FRONT_X = PARAMS.collision_body_center_x + PARAMS.length / 2   # 뒷바퀴 축에서 앞범퍼까지 [m]
+FRONT_X = PARAMS.collision_body_center_x + PARAMS.length / 2   # rear axle to front bumper [m]
 
 
 @dataclass(frozen=True)
 class Scene:
-    """길이 length, 폭 width인 직선 복도. 왼쪽 끝이 x = 0, 가운데가 y = 0."""
+    """A straight hallway. The left end is x = 0 and the center line is y = 0."""
     title: str
     length: float
     width: float
-    start_x: float                # 출발할 때 뒷바퀴 축의 위치 [m]
+    start_x: float                # rear axle position at the start [m]
     start_y: float = 0.0
-    pillar: tuple | None = None   # 기둥 중심 (x, y)와 한 변 (m)
-    run_length: float | None = None   # 이만큼 달리면 종료. None이면 멈추거나 부딪힐 때까지
+    pillar: tuple | None = None   # center (x, y) and side length [m]
+    run_length: float | None = None   # end after this distance; None: until stop or collision
 
     @property
     def obstacle_x(self):
-        """차가 달려가는 쪽에 있는 장애물의 앞면 [m]."""
+        """Front face of the obstacle ahead of the car [m]."""
         return self.pillar[0] - self.pillar[2] / 2 if self.pillar else self.length
 
 
 SCENES = {
-    "wall": Scene("벽으로 직진", 20.0, 2.0, 6.0),
-    "corridor": Scene("복도 가운데로 주행", 40.0, 2.0, 2.0, run_length=22.0),
-    "near-wall": Scene("벽에서 0.5 m 떨어져 주행", 40.0, 2.0, 2.0, start_y=0.5, run_length=22.0),
-    "pillar": Scene("차 앞을 일부만 막은 기둥", 26.0, 2.0, 6.0, pillar=(20.0, 0.15, 0.10)),
-    "leaving-wall": Scene("벽을 등지고 출발", 20.0, 4.0, 0.3, run_length=10.0),
-    "wide-wall": Scene("넓은 곳에서 벽으로 직진", 20.0, 4.0, 6.0),
+    "wall": Scene("Straight toward a wall", 20.0, 2.0, 6.0),
+    "corridor": Scene("Along the center of a hallway", 40.0, 2.0, 2.0, run_length=22.0),
+    "near-wall": Scene("Along a hallway, 0.5 m from the wall", 40.0, 2.0, 2.0, start_y=0.5, run_length=22.0),
+    "pillar": Scene("Pillar blocking part of the path", 26.0, 2.0, 6.0, pillar=(20.0, 0.15, 0.10)),
+    "leaving-wall": Scene("Starting with a wall behind", 20.0, 4.0, 0.3, run_length=10.0),
+    "wide-wall": Scene("Straight toward a wall in a wide space", 20.0, 4.0, 6.0),
 }
 
 
@@ -75,18 +76,18 @@ def make_track(scene):
 class Result:
     scene: Scene
     speed: float
-    log: dict            # 이름 -> 배열. 열 이름은 run.py가 저장하는 CSV와 같다.
+    log: dict            # name -> array, same column names as the CSV from run.py
     collided: bool
     braked: bool
 
     @property
     def gap(self):
-        """끝났을 때 앞범퍼에서 장애물까지 남은 거리 [m]."""
+        """Distance left from the front bumper to the obstacle at the end [m]."""
         return float(self.log["gap_m"][-1])
 
 
 def simulate(brake, scene, speed, seed=0):
-    """목표 속도 speed로 직진하다가 brake가 True를 내면 멈출 때까지 제동한다."""
+    """Drive straight at the target speed; once brake returns True, brake until the car stops."""
     scene = SCENES[scene] if isinstance(scene, str) else scene
     lidar = LiDARConfig(num_beams=819, range_min=0.05, range_max=25.0,
                         angle_min=np.deg2rad(-135.0), angle_max=np.deg2rad(135.0),
@@ -112,7 +113,7 @@ def simulate(brake, scene, speed, seed=0):
     names = ("time_s", "x_m", "gap_m", "speed_mps", "command_mps", "ttc_s", "beam_deg", "brake")
     rows, braking, collided = [], False, False
     for k in range(int(60.0 / DT)):
-        x = float(state.poses[0, 0]) - PARAMS.lr       # 뒷바퀴 축
+        x = float(state.poses[0, 0]) - PARAMS.lr       # rear axle
         v = float(state.standard_state[0, 3])
         collided = collided or bool(state.collisions[0])
         scan = np.array(state.scans[0], dtype=float)

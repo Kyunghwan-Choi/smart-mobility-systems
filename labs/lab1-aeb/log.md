@@ -1,33 +1,33 @@
-# Lab 1 엔지니어링 로그
+# Lab 1 Engineering Log
 
-한 쪽으로 씁니다. 문장은 짧아도 됩니다. 숫자와 단위를 적습니다.
+Write one page. Short sentences are fine. Give numbers with units.
 
-이름:
+Name:
 
-1. **사양:** 어떤 기준을 목표로 했나요?
-2. **예측:** 화요일에 낸 예측을 그대로 옮깁니다.
-3. **구현:** AI에게 무엇을 시켰나요? 코드는 어떤 부분으로 나뉘고, 각각 어떻게 시험했나요?
-4. **비교:** 측정값과 예측은 얼마나 다른가요? 측정한 a와 t_d는 얼마인가요?
-5. **진단:** 원인 하나, 바꾼 것 하나, 바꾸기 전에 기대한 결과, 실제 결과를 적습니다.
+1. **Specify:** Which criteria did you aim for?
+2. **Predict:** Copy your Tuesday prediction as it was.
+3. **Build:** What did you ask AI to do? What are the parts of the code, and how did you test each one?
+4. **Compare:** How far are the measurements from the prediction? What a and t_d did you measure?
+5. **Diagnose:** Write one cause, the one thing you changed, the result you expected before the change, and the actual result.
 
-| 속도 | 예측한 여유 | 측정한 여유 | 바꾼 뒤 여유 |
+| Speed | Predicted gap | Measured gap | Gap after the change |
 | --- | --- | --- | --- |
 | 1 m/s | | | |
 | 3 m/s | | | |
 | 5 m/s | | | |
 
-- 복도 주행 6회 중 괜히 멈춘 횟수: 바꾸기 전 ___, 바꾼 뒤 ___
-- 자동 시험 결과: ___개 통과, ___개 실패
-- 사용한 AI와 용도:
-- 받은 정상 코드를 썼나요? (감점 없음)
+- False stops in the 6 hallway runs: before the change ___, after the change ___
+- Automatic test: ___ passed, ___ failed
+- AI tools used, and for what:
+- Did you use the working code provided? (no points lost)
 
-전후 비교 그래프를 여기에 붙입니다.
+Attach the before/after graph here.
 
-## 도움 요청 카드
+## Help card
 
-질문하기 전에 네 줄을 적습니다.
+Fill in these four lines before you ask for help.
 
-1. 기대한 결과(화요일 예측):
-2. 실제 결과(그래프 한 장):
-3. 의심하는 원인 하나:
-4. 그 원인을 확인할 시험:
+1. Expected result (Tuesday's prediction):
+2. Actual result (one graph):
+3. The one cause I suspect:
+4. The test that would check this cause:

@@ -1,33 +1,33 @@
-# Lab 1 실험 계획과 예측
+# Lab 1 Experiment Plan and Prediction
 
-화요일 수업 중에 한 쪽으로 씁니다. 계획은 AI의 도움을 받아도 되지만 **예측은 AI 없이 쓰고, 제출한 뒤에는 고치지 않습니다.** 예측은 맞았는지가 아니라 근거와 사후 분석으로 평가합니다.
+Write one page during Tuesday's class. You may use AI for the plan, but **write the prediction without AI, and do not change it after you submit it.** The prediction is graded on its reasoning and your later analysis, not on whether it was right.
 
-이름:
+Name:
 
-## 1. 실험 계획
+## 1. Experiment plan
 
-| 항목 | 내 계획 |
+| Item | My plan |
 | --- | --- |
-| 입력 | |
-| 출력 | |
-| 확인할 합격 기준(안내문의 번호) | |
-| 처음 쓸 임계값 τ와 이유 | |
-| 어떤 빔을 볼 것인가, 그 이유 | |
-| 그 선택이 놓칠 수 있는 위험 | |
-| 바꿀 변수 하나, 고정할 것 | |
+| Input | |
+| Output | |
+| Pass criteria to check (numbers from the lab guide) | |
+| First threshold τ, and why | |
+| Which beams to use, and why | |
+| What danger this choice could miss | |
+| The one variable to change, and what to keep fixed | |
 
-## 2. 예측 (AI 없이)
+## 2. Prediction (without AI)
 
-a = 5 m/s², t_d = 0.1초로 가정하고, 내가 고른 τ로 계산합니다.
+Assume a = 5 m/s² and t_d = 0.1 s, and use the τ you chose.
 
-| 속도 | 제동을 시작할 때 라이다에서 벽까지 | 제동 명령 뒤 가는 거리 | 멈춘 뒤 앞범퍼와 벽 사이 | 합격? |
+| Speed | Distance from the LiDAR to the wall when braking starts | Distance traveled after the brake command | Gap between the front bumper and the wall after stopping | Pass? |
 | --- | --- | --- | --- | --- |
 | 1 m/s | | | | |
 | 3 m/s | | | | |
 | 5 m/s | | | | |
 
-모든 빔을 다 쓴다면, 폭 2 m 복도 가운데에서 괜히 멈추기 시작하는 속도: ______ m/s
+If all beams are used, the speed at which false stops begin in the center of a 2 m wide hallway: ______ m/s
 
-3 m/s로 벽에 다가가 멈출 때의 그래프를 그려 보세요. 가로축은 시간, 세로축은 속도입니다.
+Sketch the graph you expect when the car approaches the wall at 3 m/s and stops. Put time on the horizontal axis and speed on the vertical axis.
 
-이 예측에서 가장 자신 없는 가정 하나와 그 이유:
+The assumption in this prediction that I trust least, and why:

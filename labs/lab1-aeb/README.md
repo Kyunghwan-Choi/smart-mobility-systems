@@ -1,110 +1,110 @@
-# Lab 1: 라이다로 긴급제동 만들기
+# Lab 1: Emergency Braking with LiDAR
 
-벽에 부딪히기 전에 멈추고, 복도를 나란히 달릴 때는 괜히 멈추지 않는 긴급제동을 만듭니다. 코드는 AI와 함께 쓰되, **예측, 판단, 다음 실험은 직접 정합니다.**
+Build an emergency brake that stops the car before it hits a wall, and that does not stop for no reason while the car drives along a hallway. You may write the code with AI, but **you make the prediction, the judgment, and the choice of the next experiment yourself.**
 
-개인 과제이며 3주차에 마감합니다.
+This is an individual lab, due in week 3.
 
-| 언제 | 할 일 | 양식 |
+| When | What you do | Form |
 | --- | --- | --- |
-| 월요일 저녁까지 | L2, L3 예습, 문제 2개, 질문 1개 | [prep.md](prep.md) |
-| 화요일 | 토론, AI 결과 검증, 실험 계획, 예측 제출 | [plan.md](plan.md) |
-| 금요일 | 구현, 실험, 예측과 비교, 하나만 바꿔 재실험 | [log.md](log.md) |
+| By Monday evening | Study L2 and L3, solve 2 problems, submit 1 question | [prep.md](prep.md) |
+| Tuesday | Discussion, review of an AI result, experiment plan, prediction | [plan.md](plan.md) |
+| Friday | Build, test, compare with the prediction, change one thing and test again | [log.md](log.md) |
 
-## 핵심 개념
+## Key idea
 
-충돌 예상 시간(iTTC)은 지금 속도로 계속 가면 몇 초 뒤에 부딪히는지를 빔마다 계산한 값입니다.
+The instantaneous time to collision (iTTC) tells you, for each LiDAR beam, how many seconds remain before a collision if the car keeps its current speed.
 
-- 빔 방향을 θ, 그 빔의 거리를 r, 차의 속도를 v라고 하면, 빔 방향으로 거리가 줄어드는 빠르기는 v cos θ입니다.
-- 거리가 줄어드는 빔만 r ÷ (v cos θ)를 계산합니다. 줄어들지 않는 빔은 부딪힐 일이 없으므로 무한대로 둡니다.
-- 가장 작은 값이 임계값 τ보다 작아지면 제동합니다.
+- Let θ be the beam direction, r the range of that beam, and v the speed of the car. Along the beam, the range shrinks at v cos θ.
+- Compute r ÷ (v cos θ) only for beams whose range is shrinking. The other beams cannot lead to a collision, so set them to infinity.
+- Brake when the smallest value falls below a threshold τ.
 
-τ가 작으면 늦게 서고, 크면 너무 일찍 서거나 괜히 섭니다. 이 균형을 정하는 것이 이번 랩입니다.
+If τ is small, the car brakes late. If τ is large, it stops too early or for no reason. Finding the balance is the point of this lab.
 
-## 합격 기준
+## Pass criteria
 
-이번 랩은 기준을 드립니다. 자동 시험이 이 표를 그대로 확인합니다.
+The criteria are given in this lab. The automatic test checks exactly this table.
 
-| 기준 | 조건 | 합격 |
+| Criterion | Condition | Pass |
 | --- | --- | --- |
-| 1. 벽 앞에서 멈춘다 | 1, 3, 5 m/s로 직진 | 앞범퍼와 벽 사이 0.1 m 이상 1.0 m 이하 |
-| 2. 괜히 멈추지 않는다 | 폭 2 m 복도의 가운데, 그리고 벽에서 0.5 m 떨어진 곳을 1, 3, 5 m/s로 주행 | 제동 없음 |
-| 3. 앞을 일부만 막은 물체도 본다 | 폭 0.1 m 기둥이 가운데에서 왼쪽으로 0.15 m 벗어난 곳에 있음, 3 m/s | 0.1 m 이상 1.0 m 이하 |
-| 4. 이상한 입력에도 버틴다 | 측정값에 inf, nan이 섞임. 정지 또는 후진 상태 | 바르게 판단 |
+| 1. Stop before the wall | Drive straight at 1, 3, and 5 m/s | 0.1 m to 1.0 m between the front bumper and the wall |
+| 2. No false stops | Drive along a 2 m wide hallway at 1, 3, and 5 m/s, once in the center and once 0.5 m from the wall | No braking |
+| 3. See an obstacle that blocks only part of the path | A 0.1 m wide pillar, 0.15 m to the left of the center line, at 3 m/s | 0.1 m to 1.0 m |
+| 4. Handle unusual input | Ranges containing inf and nan; car at rest or in reverse | Correct decision |
 
-1.0 m 상한이 있는 이유는, 너무 일찍 서는 긴급제동은 정상 주행을 방해하기 때문입니다.
+The 1.0 m upper limit is there because an emergency brake that stops too early gets in the way of normal driving.
 
-## 시뮬레이터의 차
+## The simulated car
 
-| 항목 | 값 |
+| Item | Value |
 | --- | --- |
-| 차 폭, 길이 | 0.31 m, 0.58 m |
-| 라이다 위치 | 앞범퍼보다 0.18 m 뒤. 거리 r은 라이다에서 잰 값 |
-| 라이다 | -135도에서 +135도까지 819개 빔, 정면 0도, 왼쪽 + |
-| 판단 간격 | 0.01초 |
-| 감속도 a, 제동 지연 t_d | **모릅니다. 금요일에 직접 잽니다.** |
+| Width, length | 0.31 m, 0.58 m |
+| LiDAR position | 0.18 m behind the front bumper. The range r is measured from the LiDAR |
+| LiDAR | 819 beams from -135 to +135 degrees; 0 is straight ahead, left is + |
+| Time between decisions | 0.01 s |
+| Deceleration a, braking delay t_d | **Unknown. You measure them on Friday.** |
 
-화요일 예측에는 a = 5 m/s², t_d = 0.1초로 가정합니다.
+For Tuesday's prediction, assume a = 5 m/s² and t_d = 0.1 s.
 
-## 준비
+## Setup
 
-1주차에 만든 시뮬레이터 환경(Python 3.12 이상)에서 이 폴더로 옮긴 뒤 한 번만 설치합니다. 수업용 컨테이너처럼 시뮬레이터가 이미 있으면 `pip install matplotlib pytest`만 실행합니다.
+Use the simulator environment from week 1 (Python 3.12 or later). Move to this folder and install once. If the simulator is already installed, as in the course container, run only `pip install matplotlib pytest`.
 
 ```
 pip install -r requirements.txt
 ```
 
-고칠 파일은 `aeb.py` 하나입니다. 나머지는 실험과 시험을 위한 파일입니다.
+`aeb.py` is the only file you edit. The other files run the experiments and the tests.
 
-## 금요일 진행
+## Friday, step by step
 
-**1. 구현합니다.** `aeb.py`의 `update()`를 AI와 함께 채웁니다. 화요일에 쓴 계획을 지시에 넣고, 이 파일의 입력과 출력 설명도 함께 주세요. 가장 작은 충돌 예상 시간은 `self.ttc`에, 그 빔의 방향은 `self.beam_deg`에, 임계값은 `self.threshold`에 넣으면 그래프에 나옵니다.
+**1. Build.** Fill in `update()` in `aeb.py` with AI. Put your Tuesday plan in the instruction, together with the description of the inputs and output in the file. Store the smallest time to collision in `self.ttc`, the direction of that beam in `self.beam_deg`, and the threshold in `self.threshold`, and they will appear in the graphs.
 
-**2. 실험합니다.** 요약과 그래프가 `results/` 폴더에 저장됩니다.
+**2. Test.** A summary is printed, and the graphs are saved in `results/`.
 
 ```
 python run.py wall --speed 1 3 5 --label before
 python run.py corridor --speed 3 --full
 ```
 
-장면은 `wall`, `corridor`, `near-wall`(벽에서 0.5 m), `pillar`(기둥) 등입니다. 요약에는 제동 순간의 속도와 여유, 제동을 일으킨 빔의 방향이 나옵니다.
+The scenes include `wall`, `corridor`, `near-wall` (0.5 m from the wall), and `pillar`. The summary shows the speed and the gap at the moment of braking, and the direction of the beam that triggered it.
 
-**3. a와 t_d를 잽니다.** 그래프에서 제동이 시작된 뒤 속도가 어떻게 줄어드는지 읽습니다. 숫자가 필요하면 `results/`의 CSV를 쓰세요.
+**3. Measure a and t_d.** Read from the graph how the speed falls after braking starts. If you need numbers, use the CSV files in `results/`.
 
-**4. 예측과 비교합니다.** 어긋났다면 원인 하나를 고르고, 하나만 바꿔 다시 실험합니다.
+**4. Compare with your prediction.** If they differ, choose one cause, change one thing, and test again.
 
 ```
 python run.py wall --speed 3 --label after
 python run.py --plot results/before_wall_3.csv results/after_wall_3.csv
 ```
 
-**5. 자동 시험을 돌립니다.** 전체가 1분 안에 끝납니다.
+**5. Run the automatic test.** It takes less than a minute.
 
 ```
 python -m pytest test_aeb.py -v --tb=line
 ```
 
-**6. ROS 2 시뮬레이터에서 확인합니다.** 시뮬레이터와 키보드 조종을 켜고, 새 터미널에서 노드를 실행한 뒤 벽으로 몰아 봅니다. 같은 `aeb.py`를 씁니다.
+**6. Check in the ROS 2 simulator.** Start the simulator and the keyboard control, run the node in a new terminal, and drive toward a wall. The node uses the same `aeb.py`.
 
 ```
 source /opt/ros/jazzy/setup.bash
 python3 safety_node.py
 ```
 
-## 막혔을 때
+## When you are stuck
 
-- **결과가 이상하면** [log.md](log.md)의 도움 요청 카드 네 줄을 먼저 쓰고, 코드 화면이 아니라 그래프를 들고 질문하세요.
-- **설치나 실행 오류는** AI, 옆 학생, 조교 순서로 묻습니다. 15분 안에 풀리지 않으면 정상 코드를 받아 실험을 계속합니다. 로그에 적으면 감점하지 않습니다.
+- **If the result looks wrong,** first fill in the four lines of the help card in [log.md](log.md). Bring a graph, not your code.
+- **For installation or runtime errors,** ask AI, then a classmate, then the TA. If it is not solved in 15 minutes, take the working code and continue the experiment. Write this in your log; no points are lost.
 
-## 제출
+## Submit
 
 - `aeb.py`
-- [log.md](log.md) 한 쪽과 전후 비교 그래프 한 장
-- 자동 시험의 마지막 요약 줄
+- One page of [log.md](log.md) and one before/after graph
+- The last summary line of the automatic test
 
-## 더 해 보기 (합격 기준 아님)
+## Going further (not a pass criterion)
 
-기둥 장면을 1 m/s로 달려 보세요. 3 m/s에서 통과한 코드가 여기서도 멈추나요? 결과가 다르다면 이유를 그림으로 설명해 보세요.
+Run the pillar scene at 1 m/s. Does code that passes at 3 m/s also stop here? If the result is different, explain why with a sketch.
 
-## 출처
+## Sources
 
-충돌 예상 시간의 정의와 토픽 구성은 RoboRacer의 [Lab 2: Automatic Emergency Braking](https://github.com/f1tenth/f1tenth_lab2_template)(MIT, Copyright 2021 xLab for Safe Autonomous Systems)과 [RoboRacer 강의 자료](https://f1tenth-coursekit.readthedocs.io/en/latest/)([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))를 바탕으로 이 수업에 맞게 바꾸었습니다. 이를 바탕으로 한 부분은 같은 CC BY-NC-SA 4.0으로 공유합니다. 시뮬레이터는 [f1tenth_gym](https://github.com/f1tenth/f1tenth_gym)(MIT)입니다.
+The definition of time to collision and the ROS topics are adapted for this course from RoboRacer [Lab 2: Automatic Emergency Braking](https://github.com/f1tenth/f1tenth_lab2_template) (MIT, Copyright 2021 xLab for Safe Autonomous Systems) and the [RoboRacer course kit](https://f1tenth-coursekit.readthedocs.io/en/latest/) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)). The adapted parts are shared under the same CC BY-NC-SA 4.0 license. The simulator is [f1tenth_gym](https://github.com/f1tenth/f1tenth_gym) (MIT).

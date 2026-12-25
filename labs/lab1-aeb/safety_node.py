@@ -1,9 +1,9 @@
-"""aeb.py를 ROS 2 시뮬레이터(f1tenth_gym_ros)에 연결하는 노드. 고칠 필요가 없습니다.
+"""Connects aeb.py to the ROS 2 simulator (f1tenth_gym_ros). You do not need to edit this file.
 
   source /opt/ros/jazzy/setup.bash
   python3 safety_node.py
 
-토픽 이름은 RoboRacer Lab 2와 같습니다: /scan, /ego_racecar/odom, /drive
+The topic names are the same as in RoboRacer Lab 2: /scan, /ego_racecar/odom, /drive
 """
 import numpy as np
 import rclpy
@@ -34,11 +34,11 @@ class SafetyNode(Node):
         angles = msg.angle_min + np.arange(len(ranges)) * msg.angle_increment
         if self.brake.update(ranges, angles, self.speed) and not self.braking:
             self.braking = True
-            self.get_logger().warn(f"제동: 속도 {self.speed:.2f} m/s, 충돌 예상 시간 "
-                                   f"{self.brake.ttc:.2f} s, 빔 {self.brake.beam_deg:.0f}도")
+            self.get_logger().warn(f"braking: speed {self.speed:.2f} m/s, time to collision "
+                                   f"{self.brake.ttc:.2f} s, beam {self.brake.beam_deg:.0f} deg")
         if self.braking:
-            self.drive_pub.publish(AckermannDriveStamped())   # 속도 0
-            self.braking = abs(self.speed) > 0.02             # 멈추면 다시 조종할 수 있다
+            self.drive_pub.publish(AckermannDriveStamped())   # speed 0
+            self.braking = abs(self.speed) > 0.02             # once stopped, the driver has control again
 
 
 def main():

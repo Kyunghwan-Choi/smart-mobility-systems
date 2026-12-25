@@ -1,27 +1,27 @@
-# Lab 1 예습: 문제 2개와 질문 1개
+# Lab 1 Preparation: 2 Problems and 1 Question
 
-월요일 저녁까지 제출합니다. [RoboRacer 강의 자료](https://f1tenth-coursekit.readthedocs.io/en/latest/)의 L2(긴급제동)와 L3(좌표 변환)를 먼저 봅니다.
+Submit by Monday evening. First study L2 (emergency braking) and L3 (coordinate transforms) in the [RoboRacer course kit](https://f1tenth-coursekit.readthedocs.io/en/latest/).
 
-## 문제 1. 멈추는 데 필요한 거리
+## Problem 1. Distance needed to stop
 
-차가 3 m/s로 벽을 향해 달립니다. 제동 명령을 낸 뒤 0.1초 동안은 속도가 그대로이고, 그다음 5 m/s²로 일정하게 감속합니다.
+The car drives toward a wall at 3 m/s. For 0.1 s after the brake command, the speed does not change. After that, the car slows down at a constant 5 m/s².
 
-1. 명령을 낸 순간부터 멈출 때까지 몇 m를 가나요?
-2. 속도가 6 m/s이면 그 거리는 두 배보다 긴가요, 짧은가요? 이유는 무엇인가요?
+1. How many meters does the car travel from the command until it stops?
+2. At 6 m/s, is that distance more or less than twice as long? Why?
 
-## 문제 2. 옆 벽을 보는 빔
+## Problem 2. A beam that sees the side wall
 
-차가 벽과 나란히 2.5 m/s로 달립니다. 벽은 왼쪽 1 m에 있습니다. 정면에서 왼쪽으로 45도 방향을 보는 빔을 생각합니다.
+The car drives parallel to a wall at 2.5 m/s. The wall is 1 m to the left. Consider the beam that points 45 degrees to the left of straight ahead.
 
-1. 이 빔이 재는 거리는 몇 m인가요?
-2. 이 빔 방향으로 거리가 줄어드는 빠르기를 v cos θ로 계산하면, 충돌 예상 시간은 몇 초인가요?
-3. 차는 정말 그 시간 뒤에 부딪히나요?
+1. What range does this beam measure, in meters?
+2. Compute how fast the range shrinks along this beam as v cos θ. What is the time to collision, in seconds?
+3. Will the car really hit the wall after that time?
 
-## 질문 1개
+## One question
 
-아래 네 줄로 적습니다.
+Write it in these four lines.
 
-1. 영상의 어느 부분인가(시각이나 슬라이드 번호):
-2. 내가 예상한 답과 그 이유:
-3. AI에게 물었다면 받은 답, 그리고 아직 믿기 어려운 점:
-4. 확인할 수 있는 실험:
+1. Which part of the lecture (time or slide number):
+2. The answer I expect, and why:
+3. If I asked AI, its answer, and what I still find hard to believe:
+4. An experiment that could check it:
