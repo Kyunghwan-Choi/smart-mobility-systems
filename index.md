@@ -1,18 +1,19 @@
 ---
 title: "Home"
+hero: relief
+lead: "Build the software of a small autonomous race car, first in simulation, then on a real one."
 ---
-<h1>Smart Mobility Systems</h1>
-<p class="term">KAIST MO.50301 · Spring 2027</p>
-
-Students build the software of a small autonomous race car, from sensing to control, on the open [RoboRacer](https://roboracer.ai/) platform (formerly F1TENTH). The first half works in simulation; the second half moves the same software to a real car and adds energy use as a second goal beside lap time.
-
-<dl class="facts">
-<dt>Lecture</dt><dd>Tue 14:30–17:30</dd>
-<dt>Lab</dt><dd>Fri 13:30–16:30</dd>
-<dt>Room</dt><dd>L409, Munji Campus</dd>
-<dt>Instructor</dt><dd>Kyunghwan Choi, <a href="mailto:kh.choi@kaist.ac.kr">kh.choi@kaist.ac.kr</a></dd>
-<dt>Office hours</dt><dd>After class or by appointment</dd>
+<dl class="facts home-facts">
+<div><dt>Term</dt><dd>KAIST, Spring 2027</dd></div>
+<div><dt>Lecture</dt><dd>Tue 14:30–17:30</dd></div>
+<div><dt>Lab</dt><dd>Fri 13:30–16:30</dd></div>
+<div><dt>Room</dt><dd>L409, Munji Campus</dd></div>
+<div><dt>Instructor</dt><dd>Kyunghwan Choi, <a href="mailto:kh.choi@kaist.ac.kr">kh.choi@kaist.ac.kr</a></dd></div>
 </dl>
+
+## About the course
+
+Students build the software of a small autonomous race car, from sensing to control, on the open [RoboRacer](https://roboracer.ai/) platform (formerly F1TENTH). The first half works in simulation; the second half moves the same software to a real car and adds energy use as a second goal beside lap time. More in the [syllabus]({{ '/syllabus/' | relative_url }}).
 
 ## Announcements
 

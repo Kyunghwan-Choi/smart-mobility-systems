@@ -3,9 +3,9 @@ layout: default
 ---
 {%- assign weeks = site.pages | where: "layout", "week" | sort: "week" -%}
 <dl class="facts">
-<dt>Tuesday</dt><dd>{{ page.tuesday }}</dd>
-<dt>Friday</dt><dd>{{ page.friday }}</dd>
-{% if page.remark != "" %}<dt>Remark</dt><dd>{{ page.remark }}</dd>{% endif %}
+<div><dt>Tuesday</dt><dd>{{ page.tuesday }}</dd></div>
+<div><dt>Friday</dt><dd>{{ page.friday }}</dd></div>
+{% if page.remark != "" %}<div><dt>Remark</dt><dd>{{ page.remark }}</dd></div>{% endif %}
 </dl>
 {% if page.roboracer.size > 0 or page.lab_reference.size > 0 or page.instructor_notes %}
 <h2>Materials</h2>

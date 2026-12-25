@@ -10,7 +10,7 @@
 <td class="wk"><a href="{{ w.url | relative_url }}" aria-label="Week {{ w.week }} page"><span class="wk-label">Week </span>{{ w.week }}</a></td>
 <td class="topic">{{ w.tuesday }}</td>
 <td class="mat">{% include refs.html codes=w.roboracer %}{% if w.instructor_notes %}{% if w.roboracer.size > 0 %}, {% endif %}<a href="{{ w.url | relative_url }}">Notes</a>{% endif %}</td>
-<td>{{ w.friday }}{% if w.lab_reference.size > 0 %} [{% include refs.html codes=w.lab_reference %}]{% endif %}</td>
+<td>{{ w.friday }}{% if w.lab_reference.size > 0 %}&nbsp;[{% include refs.html codes=w.lab_reference %}]{% endif %}</td>
 <td class="remark">{{ w.remark }}</td>
 </tr>
 {%- endfor %}

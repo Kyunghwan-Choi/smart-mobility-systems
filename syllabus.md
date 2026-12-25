@@ -1,13 +1,16 @@
 ---
 title: "Syllabus"
+sheet: true
 ---
+<p class="lead"><a href="{{ '/files/MO50301_Syllabus_Spring2027.pdf' | relative_url }}">Download the syllabus (PDF)</a></p>
+
 <dl class="facts">
-<dt>L:L:C</dt><dd>3:3:4</dd>
-<dt>Course type</dt><dd>Elective (Undergraduate/Graduate)</dd>
-<dt>Class time</dt><dd>Tue 14:30–17:30 (lecture), Fri 13:30–16:30 (lab)</dd>
-<dt>Classroom</dt><dd>L409, Munji Campus</dd>
-<dt>Instructor</dt><dd>Kyunghwan Choi, <a href="mailto:kh.choi@kaist.ac.kr">kh.choi@kaist.ac.kr</a></dd>
-<dt>Office hours</dt><dd>After class or by appointment</dd>
+<div><dt>L:L:C</dt><dd>3:3:4</dd></div>
+<div><dt>Course type</dt><dd>Elective (Undergraduate/Graduate)</dd></div>
+<div><dt>Class time</dt><dd>Tue 14:30–17:30 (lecture), Fri 13:30–16:30 (lab)</dd></div>
+<div><dt>Classroom</dt><dd>L409, Munji Campus</dd></div>
+<div><dt>Instructor</dt><dd>Kyunghwan Choi, <a href="mailto:kh.choi@kaist.ac.kr">kh.choi@kaist.ac.kr</a></dd></div>
+<div><dt>Office hours</dt><dd>After class or by appointment</dd></div>
 </dl>
 
 ## Description
