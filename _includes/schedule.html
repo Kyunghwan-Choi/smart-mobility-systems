@@ -1,0 +1,19 @@
+{%- assign weeks = site.pages | where: "layout", "week" | sort: "week" -%}
+<div class="table-wrap">
+<table class="schedule">
+<thead><tr><th>Week</th><th>Tuesday: topic</th><th>Material</th><th>Friday: lab</th><th>Remark</th></tr></thead>
+<tbody>
+{%- for w in weeks -%}
+{%- if w.week == 1 %}<tr class="part"><th colspan="5">Part I. Simulation</th></tr>{% endif -%}
+{%- if w.week == 9 %}<tr class="part"><th colspan="5">Part II. Real car</th></tr>{% endif %}
+<tr>
+<td class="wk"><a href="{{ w.url | relative_url }}" aria-label="Week {{ w.week }} page"><span class="wk-label">Week </span>{{ w.week }}</a></td>
+<td class="topic">{{ w.tuesday }}</td>
+<td class="mat">{% include refs.html codes=w.roboracer %}{% if w.instructor_notes %}{% if w.roboracer.size > 0 %}, {% endif %}<a href="{{ w.url | relative_url }}">Notes</a>{% endif %}</td>
+<td>{{ w.friday }}{% if w.lab_reference.size > 0 %} [{% include refs.html codes=w.lab_reference %}]{% endif %}</td>
+<td class="remark">{{ w.remark }}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
