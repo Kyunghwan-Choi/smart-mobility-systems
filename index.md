@@ -9,12 +9,13 @@ title: "Home"
 </div>
 <figure class="track">
 {% include track.svg %}
+<p class="readout"><span id="track-now">Speed (m/s) over one lap, by corner</span><button type="button" id="track-run" hidden>Run a lap</button></p>
 <figcaption>
-<span class="scale">1.6 m/s <i></i> 8.0 m/s</span>
-A racing line and its speed, computed for a made-up track 43 m long. Week 11 is about finding this line; weeks 12 to 14 are about what it costs in energy.
+Racing line and speed computed for a made-up track, 72 m a lap, with the car drawn to scale. Week 11 is about finding this line, and weeks 12 to 14 about what it costs in energy.
 </figcaption>
 </figure>
 </div>
+<script src="{{ '/assets/track.js' | relative_url }}" data-src="{{ '/assets/track.json' | relative_url }}" defer></script>
 
 <dl class="facts home-facts">
 <div><dt>Lecture</dt><dd>Tue 14:30–17:30</dd></div>
